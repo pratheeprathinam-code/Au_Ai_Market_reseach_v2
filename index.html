@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Course Market Opportunity - Australia</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background: linear-gradient(135deg,#0f172a,#1e293b); color:white; }
+.section { padding:60px 8%; }
+h1,h2,h3 { margin-bottom:20px; }
+.hero { text-align:center; padding:100px 10%; }
+.hero h1 { font-size:48px; }
+.hero p { font-size:20px; opacity:0.8; }
+
+.card { background:#1e293b; padding:30px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.3); margin-bottom:30px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.metric { font-size:38px; font-weight:700; }
+.highlight { color:#38bdf8; }
+canvas { margin-top:20px; }
+.footer { text-align:center; opacity:0.6; padding:40px; }
+
+/* Overlay */
+#overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.95); display:flex; align-items:center; justify-content:center; z-index:9999; }
+.overlay-content { max-width:900px; background:#020617; padding:50px; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,0.6); }
+.close-btn { margin-top:20px; padding:10px 20px; background:#38bdf8; border:none; border-radius:10px; cursor:pointer; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<!-- Executive Summary Overlay -->
+<div id="overlay">
+  <div class="overlay-content">
+    <h2>Executive Summary</h2>
+    <ul>
+      <li><strong>Market Opportunity:</strong> $300M–$600M AI course market</li>
+      <li><strong>Growth:</strong> 25–40% YoY</li>
+      <li><strong>Spend:</strong> $40–$80/month</li>
+      <li><strong>Revenue:</strong> $7.5M–$90M potential</li>
+    </ul>
+    <button class="close-btn" onclick="closeOverlay()">Enter Dashboard</button>
+  </div>
+</div>
+
+<div class="hero">
+  <h1>Australia AI Course Market Opportunity</h1>
+  <p>A Strategic Story for IELTS</p>
+</div>
+
+<!-- KPI SECTION -->
+<div class="section">
+  <h2>Key Market Metrics</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="metric" data-target="12000">0</div>
+      <p>Total Market ($M)</p>
+    </div>
+    <div class="card">
+      <div class="metric" data-target="600">0</div>
+      <p>AI Market ($M)</p>
+    </div>
+    <div class="card">
+      <div class="metric" data-target="40">0</div>
+      <p>Growth %</p>
+    </div>
+    <div class="card">
+      <div class="metric" data-target="90">0</div>
+      <p>Revenue Potential ($M)</p>
+    </div>
+  </div>
+</div>
+
+<div class="section"><h2>Market Growth</h2><div class="card"><canvas id="growthChart"></canvas></div></div>
+<div class="section"><h2>Spending</h2><div class="card"><canvas id="spendChart"></canvas></div></div>
+<div class="section"><h2>Demand</h2><div class="card"><canvas id="coursesChart"></canvas></div></div>
+<div class="section"><h2>Segments</h2><div class="card"><canvas id="segmentChart"></canvas></div></div>
+<div class="section"><h2>Revenue</h2><div class="card"><canvas id="revenueChart"></canvas></div></div>
+
+<div class="footer">Executive Dashboard</div>
+
+<script>
+function closeOverlay(){ document.getElementById('overlay').style.display='none'; }
+
+// KPI Animation
+const counters = document.querySelectorAll('.metric');
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const increment = target / 100;
+
+    if(count < target){
+      counter.innerText = Math.ceil(count + increment);
+      setTimeout(updateCount, 20);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  updateCount();
+});
+
+new Chart(document.getElementById('growthChart'), { type:'line', data:{ labels:['2024','2025','2026','2027','2028','2029','2030'], datasets:[{ data:[72,120,180,260,340,410,468] }] } });
+new Chart(document.getElementById('spendChart'), { type:'bar', data:{ labels:['Casual','Upskill','Premium'], datasets:[{ data:[20,80,200] }] } });
+new Chart(document.getElementById('coursesChart'), { type:'doughnut', data:{ labels:['Gen AI','Business AI','Data','No-code','Cert'], datasets:[{ data:[30,25,20,15,10] }] } });
+new Chart(document.getElementById('segmentChart'), { type:'bar', data:{ labels:['Students','Switchers','Professionals','Enterprise'], datasets:[{ data:[30,60,90,100] }] } });
+new Chart(document.getElementById('revenueChart'), { type:'bar', data:{ labels:['Low','Mid','High'], datasets:[{ data:[7.5,30,90] }] } });
+</script>
+
+</body>
+</html>
